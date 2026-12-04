@@ -631,7 +631,7 @@ function renderApp(sections) {
 
 function renderPage(sections, generatedAt, subtitle, storageKey) {
   const payload = encryptContent(renderApp(sections), VIEW_PASSWORD);
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>어피니티 유니버스 스케줄 · ${esc(subtitle)}</title><style>${STYLE}</style></head><body>
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>어피니티 유니버스 스케줄 · ${esc(subtitle)}</title><link rel="icon" type="image/png" href="${subtitle === "관리자 (전체)" ? "./favicon.png" : "../favicon.png"}"><style>${STYLE}</style></head><body>
 <header><h1>어피니티 유니버스 스케줄</h1><p>${esc(subtitle)} · 갱신: ${esc(generatedAt)}</p></header>
 <div id="gate" class="gate"><div class="gatebox"><h2>${esc(subtitle)}</h2><p>비밀번호를 입력하세요.</p>
 <input id="pw" class="gateinput" type="password" inputmode="numeric" placeholder="비밀번호" autocomplete="off"><button id="pwbtn" type="button">확인</button><p id="pwerr" class="pwerr"></p></div></div>
@@ -684,6 +684,9 @@ async function main() {
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(path.join(OUT_DIR, ".nojekyll"), "", "utf8");
+  if (fs.existsSync(path.join(ROOT, "favicon.png"))) {
+    fs.copyFileSync(path.join(ROOT, "favicon.png"), path.join(OUT_DIR, "favicon.png"));
+  }
 
   // ── 관리자(루트): 전체 ──
   const adminHtml = renderPage(
